@@ -1,0 +1,52 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      PORT: 4000
+      MONGO_URI: mongodb://mongo:27017/tecnostore
+      JWT_SECRET: ${JWT_SECRET:?Ejecuta node configurar.mjs primero}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@tecnostore.test}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configura una contraseña}
+      SEED_PRODUCTS: ${SEED_PRODUCTS:-true}
+      CORS_ORIGINS: http://localhost:4200,http://localhost:3000
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  angular:
+    build:
+      context: ./frontend-angular
+      args:
+        API_URL: http://localhost:4000/api
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+  nextjs:
+    build:
+      context: ./frontend-nextjs
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000/api
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  mongo_data:

@@ -1,0 +1,6 @@
+"use client";
+import { useState, FormEvent } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { api } from '../../services/api';
+export default function Register(){const [name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);const router=useRouter();async function submit(e:FormEvent){e.preventDefault();if(busy)return;setBusy(true);setError('');try{await api('/auth/register','POST',{name,email,password});router.push('/login');}catch(e){setError((e as Error).message);}finally{setBusy(false);}}return <section className="panel auth"><h1>Crear cuenta</h1><form onSubmit={submit}><label>Nombre<input value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={80} required autoComplete="name"/></label><label>Correo<input type="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={120} required autoComplete="email"/></label><label>Contraseña<input type="password" value={password} onChange={e=>setPassword(e.target.value)} minLength={8} maxLength={72} required autoComplete="new-password"/></label><button disabled={busy}>Registrarme</button></form>{error&&<p className="error">{error}</p>}<p><Link href="/login">Volver al inicio de sesión</Link></p></section>}

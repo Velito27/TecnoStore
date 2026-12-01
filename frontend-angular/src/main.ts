@@ -1,0 +1,13 @@
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter, Routes } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { AppComponent } from './app/app.component';
+import { LoginComponent } from './app/components/login.component';
+import { DashboardComponent } from './app/components/dashboard.component';
+import { ProductsComponent } from './app/components/products.component';
+import { OrdersComponent } from './app/components/orders.component';
+import { UsersComponent } from './app/components/users.component';
+import { adminGuard } from './app/guards/admin.guard';
+import { tokenInterceptor } from './app/services/token.interceptor';
+const routes:Routes=[{path:'login',component:LoginComponent},{path:'',component:DashboardComponent,canActivate:[adminGuard]},{path:'productos',component:ProductsComponent,canActivate:[adminGuard]},{path:'pedidos',component:OrdersComponent,canActivate:[adminGuard]},{path:'usuarios',component:UsersComponent,canActivate:[adminGuard]},{path:'**',redirectTo:''}];
+bootstrapApplication(AppComponent,{providers:[provideRouter(routes),provideHttpClient(withInterceptors([tokenInterceptor]))]}).catch(console.error);

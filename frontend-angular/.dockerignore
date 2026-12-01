@@ -1,0 +1,8 @@
+node_modules
+.next
+.angular
+dist
+.git
+.env
+.env.*
+*.log

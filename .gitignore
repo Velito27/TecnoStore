@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+.angular/
+out-tsc/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+evidencias/resultado-prueba.json
