@@ -90,4 +90,13 @@ El inicio de sesión devuelve un JWT de ocho horas. Las rutas privadas comprueba
 
 ## Producción
 
-Las instrucciones para publicar el proyecto están en [DESPLIEGUE.md](DESPLIEGUE.md). Los enlaces y evidencias deben completarse después de desplegar y comprobar la aplicación. No se incluyen credenciales reales.
+El proyecto usa Railway para alojar las dos interfaces, la API y MongoDB. La base de datos se conecta al backend mediante la red privada.
+
+| Aplicación | Enlace |
+|---|---|
+| Panel administrativo | https://angular-production-686dba99.up.railway.app |
+| Tienda | https://nextjs-production-4e9af16c.up.railway.app |
+| API | https://backend-production-698d9a6f.up.railway.app |
+| Estado de la API | https://backend-production-698d9a6f.up.railway.app/health |
+
+La configuración de producción se encuentra en [DESPLIEGUE.md](DESPLIEGUE.md). Las credenciales se administran mediante variables de entorno.
